@@ -291,13 +291,15 @@ static const uint16_t DEFAULT_CLOCK_SPEED = 1000;
 
 // 0x2NNN - Calls subroutine at NNN.
 - (void)op_0x2___ {
+    if (state.sp >= Chip8StackSize) {
+        [self.delegate chip8Error:stackOverflow message:@"stack overflow"];
+        running = NO;
+        return;
+    }
+
     state.stack[state.sp] = state.pc;
     ++state.sp;
     state.pc = state.opcode & 0x0FFF;
-    if (state.sp > Chip8StackSize) {
-        [self.delegate chip8Error:stackOverflow message:@"stack overflow"];
-        running = NO;
-    }
 }
 
 // 0x3XNN - Skips the next instruction if VX equals NN.
@@ -501,13 +503,14 @@ static const uint16_t DEFAULT_CLOCK_SPEED = 1000;
         pixel = state.memory[state.i + yline];
         for(int xline = 0; xline < 8; xline++) {
             if((pixel & (0x80 >> xline)) != 0) {
-                if(state.gfx[(x + xline + ((y + yline) * Chip8GraphicsWidth))] == 1) {
+                uint8_t xPos = (x + xline) % Chip8GraphicsWidth;
+                uint8_t yPos = (y + yline) % Chip8GraphicsHeight;
+                uint16_t gfxIndex = xPos + (yPos * Chip8GraphicsWidth);
+                if(state.gfx[gfxIndex] == 1) {
                     state.v[0xF] = 1;
                 }
-                uint8_t xPos = x + xline;
-                uint8_t yPos = y + yline;
-                uint8_t pVal = state.gfx[xPos + (yPos * Chip8GraphicsWidth)] ^ 1;
-                state.gfx[xPos + (yPos * Chip8GraphicsWidth)] = pVal;
+                uint8_t pVal = state.gfx[gfxIndex] ^ 1;
+                state.gfx[gfxIndex] = pVal;
                 if (self.delegate != nil) {
                     [self.delegate chip8GFXPlotX:xPos Y:yPos Value:pVal];
                 }

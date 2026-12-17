@@ -19,6 +19,8 @@
 
 #import "GFXView.h"
 
+@class Chip8KeypadView;
+@class Chip8StateGridView;
 
 @interface AppDelegate : NSObject <NSApplicationDelegate,NSWindowDelegate,Chip8EmulatorDelegate>
 
@@ -40,18 +42,18 @@
 
 @property (weak) IBOutlet GFXView *gfxView;
 
-@property (weak) IBOutlet NSMatrix *keyMatrix;
+@property (weak) IBOutlet Chip8KeypadView *keypadView;
 
-@property (weak) IBOutlet NSDrawer *stateDrawer;
+@property (strong) IBOutlet NSView *stateContentView;
 @property (weak) IBOutlet NSTextField *statePC;
-@property (weak) IBOutlet NSMatrix *stateProgMatrix;
-@property (weak) IBOutlet NSMatrix *stateRegMatrix;
+@property (weak) IBOutlet Chip8StateGridView *stateProgGrid;
+@property (weak) IBOutlet Chip8StateGridView *stateRegGrid;
 @property (weak) IBOutlet NSTextField *stateRegI;
-@property (weak) IBOutlet NSMatrix *stateKeyMatrix;
+@property (weak) IBOutlet Chip8StateGridView *stateKeyGrid;
 @property (weak) IBOutlet NSTextField *stateDelay;
 @property (weak) IBOutlet NSTextField *stateSound;
-@property (weak) IBOutlet NSMatrix *stateStackLabelMatrix;
-@property (weak) IBOutlet NSMatrix *stateStackValueMatrix;
+@property (weak) IBOutlet Chip8StateGridView *stateStackLabelGrid;
+@property (weak) IBOutlet Chip8StateGridView *stateStackValueGrid;
 
 @property (weak) IBOutlet NSProgressIndicator *runningIndicator;
 @property (weak) IBOutlet NSTextField *labelCycleOverflow;

@@ -20,11 +20,11 @@
 const uint8_t Chip8InstructionSize = 0x2;
 const uint16_t Chip8MemorySize = 0x1000;
 const uint16_t Chip8ProgramLocation = 0x200;
-const uint8_t Chip8RegisterQuantity = 0xF;
+const uint8_t Chip8RegisterQuantity = 0x10;
 const uint8_t Chip8GraphicsWidth = 0x40;
 const uint8_t Chip8GraphicsHeight = 0x20;
-const uint8_t Chip8StackSize = 0xF;
-const uint8_t Chip8KeysQuantity = 0xF;
+const uint8_t Chip8StackSize = 0x10;
+const uint8_t Chip8KeysQuantity = 0x10;
 
 static uint8_t const Chip8Fontset[] = {
     0xF0, 0x90, 0x90, 0x90, 0xF0,
@@ -55,7 +55,7 @@ static uint8_t const Chip8FontsetLen = 80;
         self.memory = malloc(Chip8MemorySize);
         self.v = malloc(Chip8RegisterQuantity);
         self.gfx = malloc(Chip8GraphicsWidth * Chip8GraphicsHeight);
-        self.stack = malloc(Chip8StackSize);
+        self.stack = malloc(Chip8StackSize * sizeof(*self.stack));
         self.keys = malloc(Chip8KeysQuantity);
         [self clearState];
     }

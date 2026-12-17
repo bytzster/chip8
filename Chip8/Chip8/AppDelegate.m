@@ -17,9 +17,112 @@
 
 #import "AppDelegate.h"
 
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+
+@interface Chip8StateGridView : NSView
+
+- (void)configureRows:(NSUInteger)rows
+             columns:(NSUInteger)columns
+            cellSize:(NSSize)cellSize
+       intercellSize:(NSSize)intercellSize
+           alignment:(NSTextAlignment)alignment;
+- (void)setStringValue:(NSString *)value atRow:(NSUInteger)row column:(NSUInteger)column;
+
+@end
+
+@implementation Chip8StateGridView {
+    NSMutableArray<NSMutableArray<NSTextField *> *> *cells;
+}
+
+- (BOOL)isFlipped
+{
+    return YES;
+}
+
+- (void)configureRows:(NSUInteger)rows
+             columns:(NSUInteger)columns
+            cellSize:(NSSize)cellSize
+       intercellSize:(NSSize)intercellSize
+           alignment:(NSTextAlignment)alignment
+{
+    for (NSView *subview in self.subviews) {
+        [subview removeFromSuperview];
+    }
+
+    cells = [NSMutableArray arrayWithCapacity:rows];
+    NSFont *font = [NSFont monospacedSystemFontOfSize:14 weight:NSFontWeightRegular];
+    for (NSUInteger row = 0; row < rows; row++) {
+        NSMutableArray<NSTextField *> *rowFields = [NSMutableArray arrayWithCapacity:columns];
+        for (NSUInteger column = 0; column < columns; column++) {
+            NSTextField *field = [NSTextField labelWithString:@""];
+            field.font = font;
+            field.alignment = alignment;
+            field.frame = NSMakeRect(column * (cellSize.width + intercellSize.width),
+                                     row * (cellSize.height + intercellSize.height),
+                                     cellSize.width,
+                                     cellSize.height);
+            [self addSubview:field];
+            [rowFields addObject:field];
+        }
+        [cells addObject:rowFields];
+    }
+}
+
+- (void)setStringValue:(NSString *)value atRow:(NSUInteger)row column:(NSUInteger)column
+{
+    NSParameterAssert(row < cells.count);
+    NSParameterAssert(column < cells[row].count);
+    cells[row][column].stringValue = value;
+}
+
+@end
+
+@interface Chip8KeypadView : NSView
+
+- (void)configureWithTarget:(id)target action:(SEL)action;
+
+@end
+
+@implementation Chip8KeypadView
+
+- (BOOL)isFlipped
+{
+    return YES;
+}
+
+- (void)configureWithTarget:(id)target action:(SEL)action
+{
+    for (NSView *subview in self.subviews) {
+        [subview removeFromSuperview];
+    }
+
+    const CGFloat keySize = 48.0;
+    const CGFloat spacing = 10.0;
+    for (NSUInteger column = 0; column < 8; column++) {
+        for (NSUInteger row = 0; row < 2; row++) {
+            NSUInteger key = column + (row * 8);
+            NSButton *button = [NSButton buttonWithTitle:[NSString stringWithFormat:@"%X", (unsigned int)key]
+                                                  target:target
+                                                  action:action];
+            button.buttonType = NSButtonTypePushOnPushOff;
+            button.bezelStyle = NSBezelStyleShadowlessSquare;
+            button.tag = (NSInteger)key;
+            button.frame = NSMakeRect(column * (keySize + spacing),
+                                      row * (keySize + spacing),
+                                      keySize,
+                                      keySize);
+            [button sendActionOn:NSEventMaskLeftMouseDown | NSEventMaskLeftMouseUp];
+            [self addSubview:button];
+        }
+    }
+}
+
+@end
+
 
 @implementation AppDelegate {
     Chip8Emulator *em;
+    NSPanel *statePanel;
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
@@ -35,11 +138,35 @@
     [self.tbStop setEnabled:NO];
     [self.tbReset setEnabled:NO];
     
-    for(int r=0; r<2; r++) {
-        for(int c=0; c<8; c++) {
-            [[self.keyMatrix cellAtRow:r column:c] sendActionOn:NSLeftMouseDownMask | NSLeftMouseUpMask];
-        }
-    }
+    [self.keypadView configureWithTarget:self action:@selector(keyPressed:)];
+    [self.stateProgGrid configureRows:1 columns:5
+                             cellSize:NSMakeSize(50, 25)
+                        intercellSize:NSMakeSize(4, 0)
+                            alignment:NSTextAlignmentCenter];
+    [self.stateRegGrid configureRows:4 columns:4
+                            cellSize:NSMakeSize(27, 25)
+                       intercellSize:NSMakeSize(33, 7)
+                           alignment:NSTextAlignmentCenter];
+    [self.stateKeyGrid configureRows:4 columns:4
+                            cellSize:NSMakeSize(27, 25)
+                       intercellSize:NSMakeSize(33, 8)
+                           alignment:NSTextAlignmentCenter];
+    [self.stateStackLabelGrid configureRows:9 columns:1
+                                   cellSize:NSMakeSize(26, 25)
+                              intercellSize:NSMakeSize(0, 7)
+                                  alignment:NSTextAlignmentRight];
+    [self.stateStackValueGrid configureRows:9 columns:1
+                                   cellSize:NSMakeSize(42, 25)
+                              intercellSize:NSMakeSize(0, 7)
+                                  alignment:NSTextAlignmentLeft];
+
+    statePanel = [[NSPanel alloc] initWithContentRect:self.stateContentView.bounds
+                                            styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable
+                                              backing:NSBackingStoreBuffered
+                                                defer:NO];
+    statePanel.title = @"Chip8 State";
+    statePanel.delegate = self;
+    [statePanel setContentView:self.stateContentView];
     
     [self.labelCycleOverflow setHidden:YES];
     
@@ -53,9 +180,15 @@
 }
 
 - (void)windowWillClose:(NSNotification *)notification {
+    if (notification.object == statePanel) {
+        [self.menuViewToggleState setState:NSControlStateValueOff];
+        return;
+    }
+
     if ([em running]) {
         [em stop];
     }
+    [statePanel orderOut:self];
 }
 
 #pragma mark - IB Actions
@@ -64,12 +197,15 @@
     NSOpenPanel* openPanel = [NSOpenPanel openPanel];
     
     openPanel.title = @"Choose a Chip8 Program file";
-    openPanel.showsResizeIndicator = YES;
     openPanel.showsHiddenFiles = NO;
     openPanel.canChooseDirectories = NO;
     openPanel.canCreateDirectories = NO;
     openPanel.allowsMultipleSelection = NO;
-    openPanel.allowedFileTypes = @[@"ch8"];
+    UTType *programType = [UTType typeWithFilenameExtension:@"ch8"];
+    if (programType == nil) {
+        [NSException raise:NSInternalInconsistencyException format:@"Unable to create a file type for .ch8 programs"];
+    }
+    openPanel.allowedContentTypes = @[programType];
     
     BOOL wasRunning = NO;
     if ([em running]) {
@@ -78,7 +214,7 @@
     }
     
     [openPanel beginSheetModalForWindow:self.window completionHandler:^(NSInteger result) {
-        if (result==NSOKButton) {
+        if (result == NSModalResponseOK) {
             NSURL *selection = openPanel.URLs[0];
             NSString* path = [selection.path stringByResolvingSymlinksInPath];
             NSData *theProgram = [NSData dataWithContentsOfFile:path];
@@ -111,13 +247,14 @@
 }
 
 - (IBAction)toggleState:(id)sender {
-    if ([self.stateDrawer state] == NSDrawerClosedState) {
-        [self.stateDrawer toggle:self.window];
-        [self.menuViewToggleState setState:YES];
+    if (statePanel.isVisible) {
+        [statePanel orderOut:self];
+        [self.menuViewToggleState setState:NSControlStateValueOff];
     }
     else {
-        [self.stateDrawer toggle:self.window];
-        [self.menuViewToggleState setState:NO];
+        [statePanel setFrameTopLeftPoint:NSMakePoint(NSMaxX(self.window.frame), NSMaxY(self.window.frame))];
+        [statePanel makeKeyAndOrderFront:self];
+        [self.menuViewToggleState setState:NSControlStateValueOn];
     }
 }
 
@@ -144,20 +281,17 @@
 }
 
 - (IBAction)keyPressed:(id)sender {
-    NSButton *selectedButton = [sender selectedCell];
+    NSButton *selectedButton = sender;
+    uint8_t button = (uint8_t)selectedButton.tag;
     
-    NSScanner *scanner = [NSScanner scannerWithString:[selectedButton title]];
-    uint32_t button = 0x0;
-    [scanner scanHexInt:&button];
-    
-    if ([selectedButton state] == NSOnState) {
+    if ([selectedButton state] == NSControlStateValueOn) {
         [em buttonPress:button];
     }
     else {
         [em buttonRelease:button];
     }
     
-    [selectedButton setState:NSOffState];
+    [selectedButton setState:NSControlStateValueOff];
 }
 
 #pragma mark - Chip8 Emulator Delegates
@@ -222,8 +356,8 @@
         NSAlert *alert = [[NSAlert alloc] init];
         [alert addButtonWithTitle:@"OK"];
         [alert setMessageText:[NSString stringWithFormat:@"Error: [%lu]-%@", errorId, errorMessage]];
-        [alert setAlertStyle:NSWarningAlertStyle];
-        [alert beginSheetModalForWindow:self.window modalDelegate:self didEndSelector:nil contextInfo:nil];
+        [alert setAlertStyle:NSAlertStyleWarning];
+        [alert beginSheetModalForWindow:self.window completionHandler:nil];
     });
 }
 
@@ -250,17 +384,17 @@
             uint16_t address = theState.pc + (i - 2) * 2;
             if (address >= Chip8ProgramLocation && address <= Chip8MemorySize) {
                 uint16_t value = theState.memory[address] << 8 | theState.memory[address + 1];
-                [[self.stateProgMatrix cellAtRow:0 column:i] setStringValue:[NSString stringWithFormat:@"%.4X", value]];
+                [self.stateProgGrid setStringValue:[NSString stringWithFormat:@"%.4X", value] atRow:0 column:i];
             }
             else {
-                [[self.stateProgMatrix cellAtRow:0 column:i] setStringValue:@"----"];
+                [self.stateProgGrid setStringValue:@"----" atRow:0 column:i];
             }
         }
         
         for(int r=0; r<4; r++) {
             for(int c=0; c<4; c++) {
                 uint8_t reg = r + (c * 4);
-                [[self.stateRegMatrix cellAtRow:r column:c] setStringValue:[NSString stringWithFormat:@"%.2X", theState.v[reg]]];
+                [self.stateRegGrid setStringValue:[NSString stringWithFormat:@"%.2X", theState.v[reg]] atRow:r column:c];
             }
         }
         
@@ -269,7 +403,7 @@
         for(int r=0; r<4; r++) {
             for(int c=0; c<4; c++) {
                 uint8_t key = r + (c * 4);
-                [[self.stateKeyMatrix cellAtRow:r column:c] setStringValue:[NSString stringWithFormat:@"%.2X", theState.keys[key]]];
+                [self.stateKeyGrid setStringValue:[NSString stringWithFormat:@"%.2X", theState.keys[key]] atRow:r column:c];
             }
         }
         
@@ -279,12 +413,12 @@
         for(int i=0; i<9; i++) {
             int pos = (int)theState.sp - (i + 1);
             if (pos >= 0) {
-                [[self.stateStackLabelMatrix cellAtRow:i column:0] setStringValue:[NSString stringWithFormat:@"%X:", pos]];
-                [[self.stateStackValueMatrix cellAtRow:i column:0] setStringValue:[NSString stringWithFormat:@"%.4X", theState.stack[pos]]];
+                [self.stateStackLabelGrid setStringValue:[NSString stringWithFormat:@"%X:", pos] atRow:i column:0];
+                [self.stateStackValueGrid setStringValue:[NSString stringWithFormat:@"%.4X", theState.stack[pos]] atRow:i column:0];
             }
             else {
-                [[self.stateStackLabelMatrix cellAtRow:i column:0] setStringValue:@"-:"];
-                [[self.stateStackValueMatrix cellAtRow:i column:0] setStringValue:@"----"];
+                [self.stateStackLabelGrid setStringValue:@"-:" atRow:i column:0];
+                [self.stateStackValueGrid setStringValue:@"----" atRow:i column:0];
             }
         }
      });

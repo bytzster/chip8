@@ -168,7 +168,7 @@
         <customObject id="494" customClass="AppDelegate">
             <connections>
                 <outlet property="gfxView" destination="3f1-7o-gz5" id="46o-qg-TtJ"/>
-                <outlet property="keyMatrix" destination="dS0-ob-QAz" id="hej-VH-4EL"/>
+                <outlet property="keypadView" destination="dS0-ob-QAz" id="hej-VH-4EL"/>
                 <outlet property="labelCycleOverflow" destination="JFj-Wd-c7D" id="Oy4-t2-ZNW"/>
                 <outlet property="menuFileOpen" destination="72" id="qxh-Ar-hXX"/>
                 <outlet property="menuProgramReset" destination="QyK-Yp-HS9" id="D9z-c0-w5z"/>
@@ -178,15 +178,15 @@
                 <outlet property="menuViewToggleState" destination="zu0-Wc-UF0" id="F9F-ys-XKs"/>
                 <outlet property="runningIndicator" destination="cfh-Xi-HFS" id="f4V-jt-5JU"/>
                 <outlet property="stateDelay" destination="CIN-xF-qmU" id="Vda-lS-ori"/>
-                <outlet property="stateDrawer" destination="48r-mZ-f1c" id="L4F-KA-CEY"/>
-                <outlet property="stateKeyMatrix" destination="cGL-OX-U5d" id="kmS-Ci-2DZ"/>
+                <outlet property="stateContentView" destination="67B-sj-yew" id="L4F-KA-CEY"/>
+                <outlet property="stateKeyGrid" destination="cGL-OX-U5d" id="kmS-Ci-2DZ"/>
                 <outlet property="statePC" destination="j1e-Q6-Kfc" id="nY7-0n-6Mx"/>
-                <outlet property="stateProgMatrix" destination="FqA-n7-g1n" id="NDf-k0-Kg6"/>
+                <outlet property="stateProgGrid" destination="FqA-n7-g1n" id="NDf-k0-Kg6"/>
                 <outlet property="stateRegI" destination="Rf0-6Z-Vxu" id="7z3-Eq-LgH"/>
-                <outlet property="stateRegMatrix" destination="kTX-YZ-Azg" id="2rq-86-V7R"/>
+                <outlet property="stateRegGrid" destination="kTX-YZ-Azg" id="2rq-86-V7R"/>
                 <outlet property="stateSound" destination="XH5-So-DeH" id="4QD-z9-WvX"/>
-                <outlet property="stateStackLabelMatrix" destination="m8O-37-sbg" id="gK0-ze-sdv"/>
-                <outlet property="stateStackValueMatrix" destination="VQQ-pq-icG" id="YMF-9l-Uwt"/>
+                <outlet property="stateStackLabelGrid" destination="m8O-37-sbg" id="gK0-ze-sdv"/>
+                <outlet property="stateStackValueGrid" destination="VQQ-pq-icG" id="YMF-9l-Uwt"/>
                 <outlet property="tbOpen" destination="aDP-6b-Xxn" id="hHM-ji-3w5"/>
                 <outlet property="tbReset" destination="Ndt-Pb-RP5" id="HqK-Vm-8am"/>
                 <outlet property="tbRun" destination="cfq-Q4-YTg" id="1gq-Wi-v4T"/>
@@ -229,102 +229,10 @@
                                 <rect key="frame" x="7" y="6" width="16" height="16"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             </progressIndicator>
-                            <matrix verticalHuggingPriority="750" fixedFrame="YES" mode="highlight" allowsEmptySelection="NO" autosizesCells="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dS0-ob-QAz">
+                            <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dS0-ob-QAz" customClass="Chip8KeypadView">
                                 <rect key="frame" x="49" y="35" width="454" height="106"/>
                                 <autoresizingMask key="autoresizingMask"/>
-                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                <size key="cellSize" width="48" height="48"/>
-                                <size key="intercellSpacing" width="10" height="10"/>
-                                <buttonCell key="prototype" type="square" title="0" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="3Ye-2F-bbl">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <cells>
-                                    <column>
-                                        <buttonCell type="square" title="0" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="eue-fA-p61">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <buttonCell type="square" title="8" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wxz-X1-NwB">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                    </column>
-                                    <column>
-                                        <buttonCell type="square" title="1" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Tpm-Fk-Cj6">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <buttonCell type="square" title="9" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="qXk-vJ-mfZ">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                    </column>
-                                    <column>
-                                        <buttonCell type="square" title="2" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="RkL-CL-E7D">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <buttonCell type="square" title="A" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="4ai-dA-Mef">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                    </column>
-                                    <column>
-                                        <buttonCell type="square" title="3" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="pSe-13-pR4">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <buttonCell type="square" title="B" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="hsA-Dc-9Xi">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                    </column>
-                                    <column>
-                                        <buttonCell type="square" title="4" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="RzL-WS-ybp">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <buttonCell type="square" title="C" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="YXD-JD-1XX">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                    </column>
-                                    <column>
-                                        <buttonCell type="square" title="5" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="IfT-GS-ds3">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <buttonCell type="square" title="D" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2sp-bM-Skx">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                    </column>
-                                    <column>
-                                        <buttonCell type="square" title="6" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="LZ8-aT-i5g">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <buttonCell type="square" title="E" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="cJY-d4-78t">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                    </column>
-                                    <column>
-                                        <buttonCell type="square" title="7" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Bzf-zb-8pl">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <buttonCell type="square" title="F" bezelStyle="shadowlessSquare" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="GrR-dY-KSo">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                    </column>
-                                </cells>
-                                <connections>
-                                    <action selector="keyPressed:" target="494" id="zF4-Za-TQs"/>
-                                </connections>
-                            </matrix>
+                            </customView>
                             <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JFj-Wd-c7D">
                                 <rect key="frame" x="3" y="30" width="25" height="17"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -409,55 +317,10 @@
                                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                         </textFieldCell>
                                     </textField>
-                                    <matrix verticalHuggingPriority="750" fixedFrame="YES" mode="highlight" allowsEmptySelection="NO" autosizesCells="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FqA-n7-g1n">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="FqA-n7-g1n" customClass="Chip8StateGridView">
                                         <rect key="frame" x="16" y="0.0" width="266" height="25"/>
                                         <autoresizingMask key="autoresizingMask"/>
-                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        <size key="cellSize" width="50" height="25"/>
-                                        <size key="intercellSpacing" width="4" height="0.0"/>
-                                        <textFieldCell key="prototype" lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="center" title="0000" placeholderString="" usesSingleLineMode="YES" id="flT-fy-8Zv">
-                                            <font key="font" size="14" name="PTMono-Regular"/>
-                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        </textFieldCell>
-                                        <cells>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="center" title="0000" placeholderString="" usesSingleLineMode="YES" id="1jN-3x-wrB">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="center" title="0000" placeholderString="" usesSingleLineMode="YES" id="6wW-4l-iCl">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="center" title="0000" placeholderString="" usesSingleLineMode="YES" id="Mtz-np-hHn">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="center" title="0000" placeholderString="" usesSingleLineMode="YES" id="DiF-BY-aPt">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="center" title="0000" placeholderString="" usesSingleLineMode="YES" id="I7n-2I-bqL">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                        </cells>
-                                    </matrix>
+                                    </customView>
                                 </subviews>
                             </view>
                             <color key="borderColor" white="0.0" alpha="0.41999999999999998" colorSpace="calibratedWhite"/>
@@ -632,108 +495,10 @@
                                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                         </textFieldCell>
                                     </textField>
-                                    <matrix verticalHuggingPriority="750" fixedFrame="YES" mode="highlight" allowsEmptySelection="NO" autosizesCells="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kTX-YZ-Azg">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kTX-YZ-Azg" customClass="Chip8StateGridView">
                                         <rect key="frame" x="64" y="31" width="207" height="121"/>
                                         <autoresizingMask key="autoresizingMask"/>
-                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        <size key="cellSize" width="27" height="25"/>
-                                        <size key="intercellSpacing" width="33" height="7"/>
-                                        <textFieldCell key="prototype" lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="2jT-dc-yYf">
-                                            <font key="font" size="14" name="PTMono-Bold"/>
-                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        </textFieldCell>
-                                        <cells>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="NyX-53-cff">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="ljt-Vi-CWz">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="WGu-YR-Q2a">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="600-mk-4m6">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="mhd-gs-b20">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="Ofl-4s-PMp">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="tT6-je-pzj">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="QPg-XC-qfV">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="npO-fP-ciF">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="5MP-uO-ooI">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="sdV-B6-vq8">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="Os5-Td-dvL">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="c2w-id-RZA">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="BnO-MX-xPV">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="915-Bo-rKd">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="eYE-A7-U7U">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                        </cells>
-                                    </matrix>
+                                    </customView>
                                 </subviews>
                             </view>
                             <color key="borderColor" white="0.0" alpha="0.41999999999999998" colorSpace="calibratedWhite"/>
@@ -890,108 +655,10 @@
                                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                         </textFieldCell>
                                     </textField>
-                                    <matrix verticalHuggingPriority="750" fixedFrame="YES" mode="highlight" allowsEmptySelection="NO" autosizesCells="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cGL-OX-U5d">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cGL-OX-U5d" customClass="Chip8StateGridView">
                                         <rect key="frame" x="64" y="1" width="207" height="124"/>
                                         <autoresizingMask key="autoresizingMask"/>
-                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        <size key="cellSize" width="27" height="25"/>
-                                        <size key="intercellSpacing" width="33" height="8"/>
-                                        <textFieldCell key="prototype" lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="1jd-8H-w49">
-                                            <font key="font" size="14" name="PTMono-Bold"/>
-                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        </textFieldCell>
-                                        <cells>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="IbA-3K-s2E">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="9d0-9r-yO2">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="Hqu-Q4-fcA">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="l5Z-nb-Wfc">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="3Xi-ZJ-6IB">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="6nG-fm-U2P">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="xFr-At-wCa">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="ngg-TH-OKU">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="qE3-7f-dZ9">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="bea-1F-yHp">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="CRL-W6-yQb">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="1Le-00-OHM">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="Kix-Js-j7t">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="EFZ-5f-RUh">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="s25-Nc-lIx">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="00" placeholderString="" usesSingleLineMode="YES" id="rMN-nm-3Is">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                        </cells>
-                                    </matrix>
+                                    </customView>
                                 </subviews>
                             </view>
                             <color key="borderColor" white="0.0" alpha="0.41999999999999998" colorSpace="calibratedWhite"/>
@@ -1004,128 +671,14 @@
                                 <rect key="frame" x="1" y="1" width="107" height="297"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
-                                    <matrix verticalHuggingPriority="750" fixedFrame="YES" mode="highlight" allowsEmptySelection="NO" autosizesCells="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VQQ-pq-icG">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VQQ-pq-icG" customClass="Chip8StateGridView">
                                         <rect key="frame" x="51" y="15" width="42" height="281"/>
                                         <autoresizingMask key="autoresizingMask"/>
-                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        <size key="cellSize" width="42" height="25"/>
-                                        <size key="intercellSpacing" width="0.0" height="7"/>
-                                        <textFieldCell key="prototype" lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="MQ2-Ff-7Lg">
-                                            <font key="font" size="14" name="PTMono-Bold"/>
-                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        </textFieldCell>
-                                        <cells>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="QwS-wP-U50">
-                                                    <font key="font" size="14" name="PTMono-Bold"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="gs2-cV-h9B">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="FL9-7b-dBT">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="gyI-Nx-Ff4">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="gmK-Oh-KL6">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="dU8-qp-Grg">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="KGT-71-a6a">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="n15-s5-bJ8">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" title="0000" placeholderString="" usesSingleLineMode="YES" id="ygw-1b-hEI">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                        </cells>
-                                    </matrix>
-                                    <matrix verticalHuggingPriority="750" fixedFrame="YES" mode="highlight" allowsEmptySelection="NO" autosizesCells="NO" translatesAutoresizingMaskIntoConstraints="NO" id="m8O-37-sbg">
+                                    </customView>
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="m8O-37-sbg" customClass="Chip8StateGridView">
                                         <rect key="frame" x="17" y="15" width="26" height="281"/>
                                         <autoresizingMask key="autoresizingMask"/>
-                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        <size key="cellSize" width="26" height="25"/>
-                                        <size key="intercellSpacing" width="0.0" height="7"/>
-                                        <textFieldCell key="prototype" lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="eaH-fv-9x0">
-                                            <font key="font" size="14" name="PTMono-Regular"/>
-                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                        </textFieldCell>
-                                        <cells>
-                                            <column>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="W4V-oc-8QX">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="17v-Zy-8WR">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="kZi-rq-VUd">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="j76-NE-LQn">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="IMM-h3-cjk">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="Dqg-N3-rrl">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="wVy-BN-ecx">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="9GV-a5-p1E">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                                <textFieldCell lineBreakMode="truncatingTail" enabled="NO" sendsActionOnEndEditing="YES" alignment="right" title="-:" placeholderString="" usesSingleLineMode="YES" id="QjZ-1M-r6K">
-                                                    <font key="font" size="14" name="PTMono-Regular"/>
-                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
-                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                </textFieldCell>
-                                            </column>
-                                        </cells>
-                                    </matrix>
+                                    </customView>
                                 </subviews>
                             </view>
                             <color key="borderColor" white="0.0" alpha="0.41999999999999998" colorSpace="calibratedWhite"/>
@@ -1183,14 +736,6 @@
                 </view>
             </subviews>
         </customView>
-        <drawer trailingOffset="15" id="48r-mZ-f1c">
-            <size key="contentSize" width="445" height="423"/>
-            <size key="maxContentSize" width="10000" height="10000"/>
-            <connections>
-                <outlet property="contentView" destination="67B-sj-yew" id="e6J-MI-r5Z"/>
-                <outlet property="parentWindow" destination="niw-g8-C3r" id="u6c-dA-Mws"/>
-            </connections>
-        </drawer>
     </objects>
     <resources>
         <image name="NSAdvanced" width="32" height="32"/>
