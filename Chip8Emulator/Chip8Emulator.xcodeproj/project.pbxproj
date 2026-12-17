@@ -210,7 +210,7 @@
 		5DA13A1D18B95B80002A6893 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 1330;
+				LastUpgradeCheck = 2730;
 				ORGANIZATIONNAME = "Joel Reed";
 				TargetAttributes = {
 					5DA13A3C18B95B80002A6893 = {
@@ -415,6 +415,7 @@
 				INFOPLIST_FILE = "Chip8Emulator/Chip8Emulator-Info.plist";
 				LINK_WITH_STANDARD_LIBRARIES = NO;
 				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.joel.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = framework;
@@ -433,6 +434,7 @@
 				INFOPLIST_FILE = "Chip8Emulator/Chip8Emulator-Info.plist";
 				LINK_WITH_STANDARD_LIBRARIES = NO;
 				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.joel.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = framework;
